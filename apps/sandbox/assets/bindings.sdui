@@ -1,0 +1,56 @@
+component Section(Widget heading, Widgets children, double gap = 12) {
+  state bool expanded = true
+
+  Card(
+    padding: [16, 20],
+    radius: 20,
+    border: Border(color: .outline, width: 1),
+  ) {
+    Column(spacing: gap, align: .stretch) {
+      Row {
+        Expanded { heading }
+        Switch.bind(expanded)
+      }
+
+      if (expanded) {
+        children
+      }
+    }
+  }
+}
+
+widget Preferences {
+  state String name = ''
+  state bool reminders = false
+  state bool saved = false
+
+  Scroll {
+    Column(padding: 20, spacing: 16, align: .stretch) {
+      Section(heading: Text('Your profile', style: .title)) {
+        Input.bind(name, label: 'Display name')
+        Text('Hello, ${name.isEmpty ? "friend" : name}!')
+      }
+
+      Section(
+        heading: Row(spacing: 8) {
+          Icon(.star, color: .primary)
+          Expanded { Text('Notifications', style: .title) }
+        },
+      ) {
+        Row {
+          Checkbox.bind(reminders)
+          Text('Daily reminders')
+        }
+      }
+
+      Button('Save', enabled: name.trim().isNotEmpty) {
+        saved = true
+      }
+
+      if (saved) {
+        Text('Saved locally', color: .success)
+        Timer(milliseconds: 1500, onTick: () => saved = false)
+      }
+    }
+  }
+}

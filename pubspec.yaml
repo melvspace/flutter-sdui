@@ -5,3 +5,4 @@ environment:
 workspace:
   - packages/sdui_core
   - packages/flutter_sdui
+  - apps/sandbox

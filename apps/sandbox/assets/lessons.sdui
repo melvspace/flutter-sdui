@@ -1,0 +1,17 @@
+widget Lessons {
+  state String selected = 'Choose a lesson'
+  final lessons = [
+    {title: 'Composition', duration: 12},
+    {title: 'Perspective', duration: 8},
+  ]
+
+  Column(padding: 16, spacing: 12) {
+    Text(selected, style: .title)
+
+    for (final lesson in lessons) {
+      Lesson(lesson.title, minutes: lesson.duration) {
+        selected = lesson.title
+      }
+    }
+  }
+}

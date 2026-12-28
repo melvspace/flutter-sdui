@@ -1,0 +1,43 @@
+widget WeeklyPlan {
+  final topics = ['Art history', 'Architecture', 'Photography']
+  state int selected = 0
+
+  SafeArea {
+    Scroll {
+      Column(padding: 20, spacing: 16, align: .stretch) {
+        Box(
+          padding: [20, 24],
+          radius: [24, 24, 24, 6],
+          border: Border(color: '#BFD4F6', width: 1),
+          gradient: Gradient(colors: ['#EDF5FF', '#D6E8FF']),
+          shadow: Shadow(color: '#18203143', blur: 12, y: 6),
+        ) {
+          Column(spacing: 12) {
+            Icon(.star, size: 64, color: .primary)
+            Text(
+              topics[selected],
+              size: media.width > 600 ? 30 : 24,
+              weight: .bold,
+              color: '#202020',
+            )
+            RichText {
+              Text('Topic ${selected + 1}', color: '#202020', weight: .bold)
+              Text(' of ${topics.length}', color: '#434343')
+            }
+          }
+        }
+
+        Row(main: .spaceBetween) {
+          Button('Previous', variant: .outlined, enabled: selected > 0) {
+            selected--
+          }
+          Button('Next', enabled: selected < topics.length - 1) {
+            selected++
+          }
+        }
+
+        Text('${app.platform} / ${app.locale} / ${theme.brightness}', style: .caption)
+      }
+    }
+  }
+}

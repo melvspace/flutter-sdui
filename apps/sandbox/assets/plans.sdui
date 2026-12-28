@@ -1,0 +1,61 @@
+component PlanCard(String title, String price, bool selected, Action onTap) {
+  Card(
+    padding: 16,
+    background: selected ? .primaryContainer : .surface,
+    onTap: onTap,
+  ) {
+    Row(spacing: 12) {
+      Radio(selected: selected)
+
+      Expanded {
+        Text(title, style: .title)
+      }
+
+      Text(price, style: .label)
+    }
+  }
+}
+
+widget Plans {
+  final plans = [
+    {title: 'Monthly', price: '€8 / month'},
+    {title: 'Yearly', price: '€60 / year'},
+  ]
+  state String selected = 'Yearly'
+  state bool details = false
+
+  Scroll {
+    Column(spacing: 16, padding: 24, align: .stretch) {
+      Text('Choose your plan', style: .headline)
+      Text('Learn at your own pace. Cancel anytime.', color: .muted)
+
+      for (final plan in plans) {
+        PlanCard(
+          title: plan.title,
+          price: plan.price,
+          selected: selected == plan.title,
+          onTap: () => selected = plan.title,
+        )
+      }
+
+      Text('Selected: ${selected}', style: .label)
+
+      if (selected == 'Yearly') {
+        Text('Save €36 a year', color: .primary)
+      }
+
+      Button(details ? 'Hide benefits' : 'Show benefits') {
+        details = !details
+      }
+
+      if (details) {
+        for (final benefit in ['All courses', 'Offline lessons', 'New releases']) {
+          Row(spacing: 8) {
+            Icon(.check, color: .primary)
+            Text(benefit)
+          }
+        }
+      }
+    }
+  }
+}

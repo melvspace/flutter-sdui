@@ -1,0 +1,17 @@
+widget Counter {
+  state int count = 0
+  final total = count * 5
+
+  Column(padding: 24, spacing: 16) {
+    Text('Tickets: ${count}', style: .headline)
+    Text('Total: €${total}')
+
+    Row(spacing: 8) {
+      Button('Add') { count++ }
+
+      if (count > 0) {
+        Button('Remove') { count-- }
+      }
+    }
+  }
+}
